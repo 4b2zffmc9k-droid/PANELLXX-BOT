@@ -1,0 +1,20 @@
+services:
+  - type: worker
+    name: panellxx-telegram-bot
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: REQUIRED_CHANNELS
+        sync: false
+      - key: CURRENCY
+        value: MAD
+      - key: DATABASE_PATH
+        value: /var/data/panellxx.db
+    disk:
+      name: panellxx-data
+      mountPath: /var/data
+      sizeGB: 1
